@@ -2,8 +2,8 @@ versioninfo
 {
 	"editorextension" "strata"
 	"editorversion" "400"
-	"editorbuild" "10923"
-	"mapversion" "88"
+	"editorbuild" "10835"
+	"mapversion" "108"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -29,33 +29,33 @@ viewsettings
 		v0
 		{
 			"3d" "1"
-			"position" "(-79.6831 -21.3835 12.0803)"
-			"angle" "[6.39976 12.0019 0]"
+			"position" "(48.9491 -110.07 7.62212)"
+			"angle" "[9.59943 118 0]"
 		}
 		v1
 		{
 			"3d" "0"
-			"position" "(124.683 -17.4105 65536)"
-			"zoom" "6.65583"
+			"position" "(27.25 -339.747 0)"
+			"zoom" "4.62208"
 		}
 		v2
 		{
 			"3d" "0"
-			"position" "(64312 478.758 25.6396)"
-			"zoom" "2.67484"
+			"position" "(-1224 240 -55)"
+			"zoom" "13.8016"
 		}
 		v3
 		{
 			"3d" "0"
-			"position" "(-527.415 -65216 195.581)"
-			"zoom" "24.7107"
+			"position" "(-885.445 320 -61.5869)"
+			"zoom" "6.8963"
 		}
 	}
 }
 world
 {
 	"id" "1"
-	"mapversion" "88"
+	"mapversion" "108"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -190,6 +190,42 @@ world
 				"visgroupautoshown" "1"
 			}
 		}
+	}
+}
+entity
+{
+	"id" "2850"
+	"classname" "env_shake"
+	"amplitude" "2"
+	"angles" "0 0 0"
+	"duration" "0.6"
+	"frequency" "200"
+	"radius" "1000"
+	"spawnflags" "0"
+	"targetname" "ball_launcher_shake"
+	"origin" "32 -16 -32"
+	editor
+	{
+		"color" "200 0 0"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 -64572]"
+	}
+}
+entity
+{
+	"id" "2756"
+	"classname" "logic_timer"
+	"angles" "0 0 0"
+	"startdisabled" "0"
+	"userandomtime" "0"
+	"origin" "88 -8 0"
+	editor
+	{
+		"color" "0 100 250"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 500]"
 	}
 }
 entity
@@ -794,6 +830,10 @@ entity
 	"spawnflags" "4096"
 	"StartDisabled" "0"
 	"targetname" "ball_launcher_housing"
+	connections
+	{
+		"OnAnimationDone" "ball_lightFreezeShadowsWhenVisible0-1"
+	}
 	"origin" "0 0 0"
 	editor
 	{
@@ -812,20 +852,23 @@ entity
 	"balldamage" "$damage"
 	"ballexplodeplayer" "1"
 	"BallLifetime" "$ball_life_time"
-	"ballmaterial1" "effects/eball_infinite_life"
+	"ballmaterial1" "p1pbr/effects/eball_finite_life"
 	"ballmaterial2" "effects/combinemuzzle1"
 	"ballradius" "12.0"
 	"ballrespawntime" "$respawn_time"
 	"balltype" "Combine Energy Ball 1"
+	"infinitelightcolor" "77 179 77 11"
 	"maxballbounces" "-1"
 	"maxspeed" "$ball_speed"
 	"MinLifeAfterPortal" "$portal_passthrough_refresh_time"
 	"minspeed" "$ball_speed"
+	"normallightcolor" "218 76 26 11"
 	"parentname" "ball_launcher_housing"
 	"spawnflags" "4096"
 	"targetname" "ball_launcher"
-	"thinkfunction" "PlayEndCap"
-	"vscripts" "ball_particles.nut"
+	"thinkfunction" "EndCap"
+	"vscript_init_code" "local ballLifetime = `$ball_life_time`"
+	"vscripts" "ball_particles.nut timer.nut"
 	connections
 	{
 		"OnPostSpawnBall" "ball_launcher_housingSetAnimationclose0-1"
@@ -839,6 +882,8 @@ entity
 		"OnPostSpawnBall" "ball_blockerEnable0.6-1"
 		"OnPostSpawnBall" "proxyProxyRelay30-1"
 		"OnPostSpawnBall" "ball_particle_spawnerForceSpawn0-1"
+		"OnPostSpawnBall" "ball_launcher_shakeStartShake0-1"
+		"OnPostSpawnBall" "ball_lightUnfreezeShadows1-1"
 	}
 	"origin" "0 -8 0"
 	editor
@@ -853,6 +898,7 @@ entity
 {
 	"id" "15"
 	"classname" "light_rt"
+	"_castdynamicgeometryshadows" "1"
 	"_castentityshadow" "1"
 	"_directmode" "2"
 	"_hard_radius_threshold" "32"
