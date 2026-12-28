@@ -2,8 +2,8 @@ versioninfo
 {
 	"editorextension" "strata"
 	"editorversion" "400"
-	"editorbuild" "10988"
-	"mapversion" "109"
+	"editorbuild" "11017"
+	"mapversion" "148"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -21,7 +21,7 @@ viewsettings
 	"bSnapToGrid" "1"
 	"bShowGrid" "1"
 	"bShowLogicalGrid" "1"
-	"nGridSpacing" "16"
+	"nGridSpacing" "8"
 	"bShow3DGrid" "0"
 	"nInstanceVisibility" "2"
 	views
@@ -29,33 +29,33 @@ viewsettings
 		v0
 		{
 			"3d" "1"
-			"position" "(-146.488 -42.7803 72.0471)"
-			"angle" "[35.6 138.395 0]"
+			"position" "(-287.167 -23.7445 55.1189)"
+			"angle" "[54.8 145.598 0]"
 		}
 		v1
 		{
 			"3d" "0"
-			"position" "(217.082 -549.31 0)"
-			"zoom" "0.636166"
+			"position" "(117.817 38.583 0)"
+			"zoom" "3.85176"
 		}
 		v2
 		{
 			"3d" "0"
-			"position" "(65536 -33.8464 -7.66179)"
-			"zoom" "7.98701"
+			"position" "(0 -124 -228)"
+			"zoom" "0.25"
 		}
 		v3
 		{
 			"3d" "0"
-			"position" "(600.156 0 622.555)"
-			"zoom" "2.67482"
+			"position" "(547.062 0 411.501)"
+			"zoom" "0.5184"
 		}
 	}
 }
 world
 {
 	"id" "1"
-	"mapversion" "109"
+	"mapversion" "148"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -11678,10 +11678,52 @@ world
 }
 entity
 {
+	"id" "17696"
+	"classname" "logic_relay"
+	"angles" "0 0 0"
+	"spawnflags" "0"
+	"startdisabled" "1"
+	"targetname" "relay_changelevel"
+	connections
+	{
+		"OnTrigger" "elevator_changelevelChangeLevel0-1"
+	}
+	"origin" "-312 -23.99 24"
+	editor
+	{
+		"color" "0 100 250"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[-4332.61 721.632]"
+	}
+}
+entity
+{
+	"id" "17708"
+	"classname" "logic_branch"
+	"angles" "0 0 0"
+	"initialvalue" "$isEntry"
+	"targetname" "changelevel_branch"
+	connections
+	{
+		"OnFalse" "relay_changelevelEnable0-1"
+	}
+	"origin" "-312 -56 40"
+	editor
+	{
+		"color" "0 100 250"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 0]"
+	}
+}
+entity
+{
 	"id" "16677"
 	"classname" "logic_branch"
 	"angles" "0 0 0"
 	"initialvalue" "$disconectOnArrival"
+	"spawnflags" "0"
 	"targetname" "disconnect_toggle"
 	connections
 	{
@@ -11708,6 +11750,7 @@ entity
 	connections
 	{
 		"OnMapSpawn" "disconnect_toggleTest0-1"
+		"OnMapSpawn" "changelevel_branchTest0-1"
 	}
 	"origin" "-312 -40 24"
 	editor
@@ -21172,7 +21215,7 @@ hidden
 				editor
 				{
 					"color" "0 180 0"
-					"visgroupshown" "0"
+					"visgroupshown" "1"
 					"visgroupautoshown" "1"
 				}
 			}
@@ -21299,7 +21342,7 @@ hidden
 				editor
 				{
 					"color" "0 180 0"
-					"visgroupshown" "0"
+					"visgroupshown" "1"
 					"visgroupautoshown" "1"
 				}
 			}
@@ -21426,7 +21469,7 @@ hidden
 				editor
 				{
 					"color" "0 180 0"
-					"visgroupshown" "0"
+					"visgroupshown" "1"
 					"visgroupautoshown" "1"
 				}
 			}
@@ -21553,7 +21596,7 @@ hidden
 				editor
 				{
 					"color" "0 180 0"
-					"visgroupshown" "0"
+					"visgroupshown" "1"
 					"visgroupautoshown" "1"
 				}
 			}
@@ -21680,7 +21723,7 @@ hidden
 				editor
 				{
 					"color" "0 180 0"
-					"visgroupshown" "0"
+					"visgroupshown" "1"
 					"visgroupautoshown" "1"
 				}
 			}
@@ -21807,7 +21850,7 @@ hidden
 				editor
 				{
 					"color" "0 180 0"
-					"visgroupshown" "0"
+					"visgroupshown" "1"
 					"visgroupautoshown" "1"
 				}
 			}
@@ -21934,7 +21977,7 @@ hidden
 				editor
 				{
 					"color" "0 180 0"
-					"visgroupshown" "0"
+					"visgroupshown" "1"
 					"visgroupautoshown" "1"
 				}
 			}
@@ -22061,7 +22104,7 @@ hidden
 				editor
 				{
 					"color" "0 180 0"
-					"visgroupshown" "0"
+					"visgroupshown" "1"
 					"visgroupautoshown" "1"
 				}
 			}
@@ -22188,7 +22231,7 @@ hidden
 				editor
 				{
 					"color" "0 180 0"
-					"visgroupshown" "0"
+					"visgroupshown" "1"
 					"visgroupautoshown" "1"
 				}
 			}
@@ -22315,7 +22358,7 @@ hidden
 				editor
 				{
 					"color" "0 180 0"
-					"visgroupshown" "0"
+					"visgroupshown" "1"
 					"visgroupautoshown" "1"
 				}
 			}
@@ -22442,7 +22485,7 @@ hidden
 				editor
 				{
 					"color" "0 180 0"
-					"visgroupshown" "0"
+					"visgroupshown" "1"
 					"visgroupautoshown" "1"
 				}
 			}
@@ -22569,7 +22612,7 @@ hidden
 				editor
 				{
 					"color" "0 180 0"
-					"visgroupshown" "0"
+					"visgroupshown" "1"
 					"visgroupautoshown" "1"
 				}
 			}
@@ -25700,11 +25743,11 @@ entity
 		"OnTrigger" "elevator_chimePlaySound1-1"
 		"OnTrigger" "elevator_lightsTurnOff0-1"
 		"OnTrigger" "elevator_stop_soundPlaySound0-1"
-		"OnTrigger" "elevator_changelevelChangeLevel0-1"
+		"OnTrigger" "disconnect_relayTrigger0-1"
 		"OnTrigger" "elevator_spot_unstableTurnOff0-1"
 		"OnTrigger" "door_open_relayTrigger0-1"
 		"OnTrigger" "proxyProxyRelay20-1"
-		"OnTrigger" "disconnect_relayTrigger0-1"
+		"OnTrigger" "relay_changelevelTrigger0-1"
 	}
 	"origin" "-312 -23.99 8"
 	editor
@@ -25719,11 +25762,11 @@ entity
 {
 	"id" "13460"
 	"classname" "trigger_changelevel"
-	"landmark" "elevator_transition"
-	"map" "$next_map"
+	"landmark" "$transition_landmark"
+	"map" "$transition_map"
 	"origin" "-271.5 1.5 310"
 	"solid" "6"
-	"spawnflags" "2"
+	"spawnflags" "3"
 	"targetname" "elevator_changelevel"
 	solid
 	{
@@ -25862,7 +25905,7 @@ entity
 	"id" "13465"
 	"classname" "info_landmark"
 	"angles" "0 0 0"
-	"targetname" "elevator_transition"
+	"targetname" "$transition_landmark"
 	"origin" "-256 0.82 372.56"
 	editor
 	{
@@ -25878,8 +25921,8 @@ entity
 	"classname" "trigger_transition"
 	"origin" "-156 0 392"
 	"solid" "6"
-	"spawnflags" "4097"
-	"targetname" "elevator_transition"
+	"spawnflags" "4105"
+	"targetname" "$transition_landmark"
 	solid
 	{
 		"id" "13468"
@@ -26016,9 +26059,11 @@ entity
 {
 	"id" "13701"
 	"classname" "func_instance_parms"
-	"parm1" "$next_map string"
 	"parm2" "$isEntry boolean 0"
 	"parm3" "$disconectOnArrival boolean 0"
+	"parm4" "$transition_landmark string"
+	"parm5" "$transition_map string"
+	"parm6" "$is_entry string"
 	"origin" "-312 -39.99 8"
 	editor
 	{
